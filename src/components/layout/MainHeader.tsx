@@ -4,6 +4,9 @@ import { IoIosChatbubbles } from "react-icons/io";
 import Button from "../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
 import { useThemeStore } from "../../stores/themeStore.ts";
+import { useAuthStore } from "../../stores/authStore.ts";
+import { RoleType } from "../../types/user.type.ts";
+import { FiSettings } from "react-icons/fi";
 
 const HeaderContainer = styled.header`
     width: 100%;
@@ -39,24 +42,51 @@ const NavGroup = styled.nav`
 
 function MainHeader() {
     const { theme, onChangeTheme } = useThemeStore();
+    const { isLoggedIn, user, logout } = useAuthStore();
 
     return (
         <HeaderContainer>
             <HeaderInner>
                 <Logo to={"/"}>
                     <IoIosChatbubbles size={28} />
-                    토론 대난투
+                    토론대난투
                 </Logo>
                 <NavGroup>
-                    <Button color={theme === "light" ? "warning" : "info"} variant={"icon"} onClick={onChangeTheme}>
-                        {theme === "light" ? <IoSunny size={20} /> : <IoMoon size={20}/>}
+                    <Button
+                        color={theme === "light" ? "warning" : "info"}
+                        variant={"icon"}
+                        onClick={onChangeTheme}>
+                        {theme === "light" ? <IoSunny size={20} /> : <IoMoon size={20} />}
                     </Button>
-                    <Button as={Link} to={"/auth/signin"} color={"secondary"} variant={"text"}>
-                        로그인
-                    </Button>
-                    <Button as={Link} to={"/auth/signup"} color={"primary"} variant={"contained"}>
-                        회원가입
-                    </Button>
+                    {isLoggedIn ? (
+                        <>
+                            {user && user.role === RoleType.ADMIN && (
+                                <Button color={"primary"} variant={"icon"} as={Link} to={"/admin"}>
+                                    <FiSettings size={20} />
+                                </Button>
+                            )}
+                            <Button color={"error"} variant={"contained"} onClick={logout}>
+                                로그아웃
+                            </Button>
+                        </>
+                    ) : (
+                        <>
+                            <Button
+                                as={Link}
+                                to={"/auth/signin"}
+                                color={"secondary"}
+                                variant={"text"}>
+                                로그인
+                            </Button>
+                            <Button
+                                as={Link}
+                                to={"/auth/signup"}
+                                color={"primary"}
+                                variant={"contained"}>
+                                회원가입
+                            </Button>
+                        </>
+                    )}
                 </NavGroup>
             </HeaderInner>
         </HeaderContainer>
