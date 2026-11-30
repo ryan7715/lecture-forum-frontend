@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { IoIosChatbubbles } from "react-icons/io";
 import Button from "../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
-import {useThemeStore} from "../../stores/themeStore.ts";
+import { useThemeStore } from "../../stores/themeStore.ts";
 
 const HeaderContainer = styled.header`
     width: 100%;
@@ -45,7 +45,7 @@ function MainHeader() {
             <HeaderInner>
                 <Logo to={"/"}>
                     <IoIosChatbubbles size={28} />
-                    토론대난투
+                    토론 대난투
                 </Logo>
                 <NavGroup>
                     <Button color={theme === "light" ? "warning" : "info"} variant={"icon"} onClick={onChangeTheme}>

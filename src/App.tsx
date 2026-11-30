@@ -1,19 +1,17 @@
 import GlobalStyle from "./styles/GlobalStyle.tsx";
 import { ThemeProvider } from "styled-components";
 import { darkTheme, lightTheme } from "./styles/theme.ts";
-import { RouterProvider} from "react-router";
+import { RouterProvider } from "react-router";
 import GetRouter from "./router/GetRouter.tsx";
-import {useThemeStore} from "./stores/themeStore.ts";
+import { useThemeStore } from "./stores/themeStore.ts";
 
 function App() {
-    const { theme } = useThemeStore
+    const { theme } = useThemeStore();
 
     return (
-        <ThemeProvider value={{ theme, onChangeTheme }}>
-            <ThemeProvider theme={theme === "light" ? lightTheme : darkTheme}>
-                <GlobalStyle />
-                <RouterProvider router={GetRouter} />
-            </ThemeProvider>
+        <ThemeProvider theme={theme === "light" ? lightTheme : darkTheme}>
+            <GlobalStyle />
+            <RouterProvider router={GetRouter} />
         </ThemeProvider>
     );
 }
