@@ -1,14 +1,15 @@
 import { createBrowserRouter, redirect } from "react-router";
 import MainLayout from "../layouts/MainLayout.tsx";
 import HomePage from "../pages/HomePage.tsx";
-import SignInPage from "../pages/auth/signin/SignInPage.tsx";
 import SignUpPage from "../pages/auth/signup/SignUpPage.tsx";
-import AdminLayout from "../layouts/AdminLayout.tsx";
-import { useAuthStore } from "../stores/authStore.ts";
-import { RoleType } from "../types/user.type.ts";
+import SignInPage from "../pages/auth/signin/SignInPage.tsx";
 import AdminCategoryListPage from "../pages/admin/category/AdminCategoryListPage.tsx";
 import AdminCategoryCreatePage from "../pages/admin/category/create/AdminCategoryCreatePage.tsx";
+import AdminLayout from "../layouts/AdminLayout.tsx";
 import AdminCategoryEditPage from "../pages/admin/category/edit/AdminCategoryEditPage.tsx";
+import AdminUserListPage from "../pages/admin/user/AdminUserListPage.tsx";
+import { useAuthStore } from "../stores/authStore.ts";
+import { RoleType } from "../types/user.type.ts";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -17,16 +18,17 @@ import AdminCategoryEditPage from "../pages/admin/category/edit/AdminCategoryEdi
 
 const adminLoader = () => {
     // zustand가 저장하고 있는 회원 정보에 접근해서 user.role 을 확인해야 함
-    // 컴포넌트(화면)에서는 const { user } = useAuthStore(); 로 꺼내올 수 있었음
+    // 컴포넌트(화면)에서는 const { user } = useAuthStore(); 로 꺼내올 수  있었음
 
-    // 이 '라우터' 파일은 화면을 띄우기 직전의 상황. 즉, 이 파일은 '컴포넌트'가 아님
+    // 이 '라우터' 파일은 화면을 띄우기 직전의 상황. 즉, 이 파일은 '컴포넌트' 가 아님
+    // 컴포넌트가 아닌 함수에서 꺼내고 싶다면 아래처럼 해야함
     const { user, isLoggedIn } = useAuthStore.getState();
 
     if (!isLoggedIn) {
         alert("로그인이 필요합니다.");
 
         // 여기는 컴포넌트가 아님. useNavigate도 못 씀 (useNavigate는 프로그램이 그대로인 상황에 이동)
-        // 컴포넌트가 아닌 함수에서 사용자를 강제 이동 시키는 명령이 자바스크립트 내장함수 redirect()
+        // 컴포넌트가 아닌 함수에서 사용자를 강제 이동 시키는 명령어 자바스크립트 내장함수 redirect()
         return redirect("/auth/signin");
     }
 
@@ -67,7 +69,7 @@ const router = createBrowserRouter([
     },
     {
         path: "/admin",
-        loader: adminLoader,
+        loader: adminLoader, // 이 주소로 들어오면 무조건 이 경비병을 통과해야 돼!
         element: <AdminLayout />,
         children: [
             {
@@ -75,12 +77,15 @@ const router = createBrowserRouter([
                 children: [
                     { index: true, element: <AdminCategoryListPage /> },
                     { path: "create", element: <AdminCategoryCreatePage /> },
-                    { path: "edit", children: [
-                            { path: "id", element: <AdminCategoryEditPage />},
-                        ]}
+                    { path: "edit/:id", element: <AdminCategoryEditPage /> },
                 ],
+            },
+            {
+                path: "user",
+                children: [{ index: true, element: <AdminUserListPage /> }],
             },
         ],
     },
 ]);
+
 export default router;

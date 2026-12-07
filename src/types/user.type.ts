@@ -8,6 +8,7 @@ export type User = {
     phoneNumber: string;
     gender: GenderType;
     role: RoleType;
+    deletedAt: string | null;
 };
 
 // Enum 타입
