@@ -114,7 +114,9 @@ function AdminUserListPage() {
                                             {item.deletedAt ? "탈퇴" : "정상"}
                                         </Badge>
                                     </AdminTd>
-                                    <AdminTd>{new Date(item.createdAt).toLocaleString()}</AdminTd>
+                                    <AdminTd>
+                                        {new Date(item.createdAt).toLocaleDateString()}
+                                    </AdminTd>
                                     <AdminTd>기능</AdminTd>
                                 </tr>
                             ))}
