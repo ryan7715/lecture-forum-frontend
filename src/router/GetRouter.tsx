@@ -1,7 +1,7 @@
 import { createBrowserRouter, redirect } from "react-router";
 import MainLayout from "../layouts/MainLayout.tsx";
 import HomePage from "../pages/HomePage.tsx";
-import SignInPage from "../pages/auth/signin/SignInPage.tsx";
+import SigninPage from "../pages/auth/signin/SigninPage.tsx";
 import SignUpPage from "../pages/auth/signup/SignUpPage.tsx";
 import AdminLayout from "../layouts/AdminLayout.tsx";
 import { useAuthStore } from "../stores/authStore.ts";
@@ -62,7 +62,7 @@ const router = createBrowserRouter([
                 path: "auth",
                 loader: guestLoader,
                 children: [
-                    { path: "signin", element: <SignInPage /> },
+                    { path: "signin", element: <SigninPage /> },
                     { path: "signup", element: <SignUpPage /> },
                 ],
             },
