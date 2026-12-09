@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { RoleType, type User } from "../../../types/user.type.ts";
 import adminUserApi from "../../../api/admin/adminUserApi.ts";
 import {
+    AdminButtonGroup,
     AdminContainer,
     AdminLoadingText,
     AdminPageHeader,
@@ -15,6 +16,7 @@ import { Link, useSearchParams } from "react-router";
 import Card from "../../../components/common/card/Card.tsx";
 import Badge from "../../../components/common/badge/Badge.tsx";
 import Pagination from "../../../components/common/pagination/Pagination.tsx";
+import { FiEdit, FiTrash } from "react-icons/fi";
 
 function AdminUserListPage() {
     const [list, setList] = useState<User[]>([]);
@@ -41,28 +43,48 @@ function AdminUserListPage() {
     const SIZE = 20;
     const totalPage = Math.ceil(total / SIZE);
 
+    const loadList = async () => {
+        try {
+            const result = await adminUserApi.fetchUserList(page, SIZE);
+            setList(result.list);
+            setTotal(result.total);
+        } catch (error) {
+            console.log(error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     useEffect(() => {
-        const loadList = async () => {
-            try {
-                const result = await adminUserApi.fetchUserList(page, SIZE);
-                setList(result.list);
-                setTotal(result.total);
-            } catch (error) {
-                console.log(error);
-            } finally {
-                setLoading(false);
-            }
-        };
         // 사용자의 스크롤을 이동시키는 명령 => 브라우저에게 명령을 내리는건 window에 들어있음
         window.scrollTo({ top: 0, behavior: "smooth" });
 
         loadList().then(() => {});
-    }, [page]);
+    }, [page, loadList]);
 
     // 페이지 번호(매개변수)를 통해 page 라는 쿼리스트링 값을 변화시키는 핸들러
     const handlePageChange = (page: number) => {
         searchParams.set("page", page.toString()); // React가 관리 중인 searchParams라는 state의 값을 업데이트
         setSearchParams(searchParams); // 실제 주소를 그 state의 값으로 업데이트;
+    };
+
+    const handleDelete = async (id: number) => {
+        if (!confirm("정말 이 유저를 삭제(탈퇴) 처리 하시겠습니까?")) {
+            return;
+        }
+
+        try {
+            // 이 사람을 탈퇴시켜달라고 백엔드에게 요청
+            await adminUserApi.deleteUser(Number(id));
+            alert("사용자 정보가 성공적으로 삭제되었습니다.");
+
+            // 화면 갱신을 해주기 위한 방법이 AdminCategoryListPage에 있는 것 처럼 두 가지 방법이 있음
+            // 화면 갱신을 위해 백엔드에게 다시 목록을 요청하고 그려줄 것
+            loadList().then(() => {});
+        } catch (error) {
+            console.log(error);
+            alert("사용자 탈퇴가 정상적으로 이루어지지 않았습니다.");
+        }
     };
 
     return (
@@ -80,46 +102,66 @@ function AdminUserListPage() {
                 ) : (
                     <AdminTable>
                         <thead>
-                            <AdminTh $width={"5%"}>ID</AdminTh>
-                            <AdminTh $width={"15%"}>아이디</AdminTh>
-                            <AdminTh $width={"15%"}>닉네임</AdminTh>
-                            <AdminTh $width={"20%"}>이메일</AdminTh>
-                            <AdminTh $width={"10%"}>권한</AdminTh>
-                            <AdminTh $width={"10%"}>상태</AdminTh>
-                            <AdminTh $width={"15%"}>가입일</AdminTh>
-                            <AdminTh $width={"10%"}>관리</AdminTh>
+                        <AdminTh $width={"5%"}>ID</AdminTh>
+                        <AdminTh $width={"15%"}>아이디</AdminTh>
+                        <AdminTh $width={"15%"}>닉네임</AdminTh>
+                        <AdminTh $width={"20%"}>이메일</AdminTh>
+                        <AdminTh $width={"10%"}>권한</AdminTh>
+                        <AdminTh $width={"10%"}>상태</AdminTh>
+                        <AdminTh $width={"15%"}>가입일</AdminTh>
+                        <AdminTh $width={"10%"}>관리</AdminTh>
                         </thead>
                         <tbody>
-                            {list.length === 0 && (
-                                <tr>
-                                    <AdminTd colSpan={8}>등록된 유저가 없습니다.</AdminTd>
-                                </tr>
-                            )}
-                            {list.map(item => (
-                                <tr key={item.id}>
-                                    <AdminTd>{item.id}</AdminTd>
-                                    <AdminTd>{item.username}</AdminTd>
-                                    <AdminTd>{item.nickname}</AdminTd>
-                                    <AdminTd>{item.email}</AdminTd>
-                                    <AdminTd>
-                                        <Badge
-                                            color={
-                                                item.role === RoleType.ADMIN ? "error" : "primary"
-                                            }>
-                                            {item.role === RoleType.ADMIN ? "관리자" : "일반"}
-                                        </Badge>
-                                    </AdminTd>
-                                    <AdminTd>
-                                        <Badge color={item.deletedAt ? "default" : "success"}>
-                                            {item.deletedAt ? "탈퇴" : "정상"}
-                                        </Badge>
-                                    </AdminTd>
-                                    <AdminTd>
-                                        {new Date(item.createdAt).toLocaleDateString()}
-                                    </AdminTd>
-                                    <AdminTd>기능</AdminTd>
-                                </tr>
-                            ))}
+                        {list.length === 0 && (
+                            <tr>
+                                <AdminTd colSpan={8}>등록된 유저가 없습니다.</AdminTd>
+                            </tr>
+                        )}
+                        {list.map(item => (
+                            <tr key={item.id}>
+                                <AdminTd>{item.id}</AdminTd>
+                                <AdminTd>{item.username}</AdminTd>
+                                <AdminTd>{item.nickname}</AdminTd>
+                                <AdminTd>{item.email}</AdminTd>
+                                <AdminTd>
+                                    <Badge
+                                        color={
+                                            item.role === RoleType.ADMIN ? "error" : "primary"
+                                        }>
+                                        {item.role === RoleType.ADMIN ? "관리자" : "일반"}
+                                    </Badge>
+                                </AdminTd>
+                                <AdminTd>
+                                    <Badge color={item.deletedAt ? "default" : "success"}>
+                                        {item.deletedAt ? "탈퇴" : "정상"}
+                                    </Badge>
+                                </AdminTd>
+                                <AdminTd>
+                                    {new Date(item.createdAt).toLocaleDateString()}
+                                </AdminTd>
+                                <AdminTd>
+                                    <AdminButtonGroup $align={"center"}>
+                                        <Button
+                                            color={"primary"}
+                                            variant={"icon"}
+                                            as={Link}
+                                            to={`/admin/user/${item.id}`}>
+                                            <FiEdit size={18} />
+                                        </Button>
+                                        {!item.deletedAt && (
+                                            <Button
+                                                color={"error"}
+                                                variant={"icon"}
+                                                onClick={() => {
+                                                    handleDelete(item.id);
+                                                }}>
+                                                <FiTrash size={18} />
+                                            </Button>
+                                        )}
+                                    </AdminButtonGroup>
+                                </AdminTd>
+                            </tr>
+                        ))}
                         </tbody>
                     </AdminTable>
                 )}
