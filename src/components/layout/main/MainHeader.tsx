@@ -8,7 +8,7 @@ import { useAuthStore } from "../../../stores/authStore.ts";
 import { RoleType } from "../../../types/user.type.ts";
 import { FiSettings } from "react-icons/fi";
 import { useEffect, useState } from "react";
-import type { Category } from "../../../types/category.types.ts";
+import type { Category } from "../../../types/category.type.ts";
 import categoryApi from "../../../api/user/categoryApi.ts";
 
 const HeaderContainer = styled.header`

@@ -49,8 +49,8 @@ function AdminAside() {
         { path: "/admin/category", label: "카테고리 관리", icon: <FiGrid size={18} /> },
         { path: "/admin/user", label: "유저 관리", icon: <FiUser size={18} /> },
         { path: "/admin/notice", label: "공지사항 관리", icon: <FiBell size={18} /> },
-        { path: "/admin/inquiry", label: "1:1 문의 관리", icon: <FiMessageSquare size={18} /> },
-        { path: "/", label: "서비스로 돌아가기", icon: <FiHome size={18} /> },
+        { path: "/admin/inquiry", label: "1:1 문의 관리", icon: <FiMessageSquare size={18} />},
+        { path: "/", label: "서비스로 돌아가기", icon: <FiHome size={18} />}
     ];
 
     return (
@@ -58,12 +58,10 @@ function AdminAside() {
             <SidebarHeader to={"/admin"}>관리자 센터</SidebarHeader>
             <SidebarMenu>
                 {adminNavList.map((item, index) => {
-                    return (
-                        <MenuItem to={item.path} key={index}>
-                            {item.icon}
-                            {item.label}
-                        </MenuItem>
-                    );
+                    return <MenuItem to={item.path} key={index}>
+                        {item.icon}
+                        {item.label}
+                    </MenuItem>
                 })}
             </SidebarMenu>
         </AdminSidebar>

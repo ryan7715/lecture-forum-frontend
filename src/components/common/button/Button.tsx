@@ -15,7 +15,7 @@ const StyledButton = styled.button<{ $color: ButtonColorType; $variant: ButtonVa
     display: flex;
     justify-content: center;
     align-items: center;
-    aspect-ratio: ${props => (props.$variant === "icon" ? "1" : "auto")};
+    aspect-ratio: ${props => props.$variant === "icon" ? "1" : "auto"};
     font-size: 14px;
     font-weight: 600;
     color: ${props => (props.$variant === "contained" ? "#FFFFFF" : props.theme.color[props.$color])};
@@ -25,7 +25,7 @@ const StyledButton = styled.button<{ $color: ButtonColorType; $variant: ButtonVa
 
     &:hover {
         filter: brightness(0.8);
-        background-color: ${props => (props.$variant === "contained" ? undefined : props.theme.color.background.default)};
+        background-color: ${props => props.$variant === "contained" ? undefined : props.theme.color.background.default}
     }
 `;
 

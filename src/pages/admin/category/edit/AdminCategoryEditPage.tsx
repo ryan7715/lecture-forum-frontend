@@ -41,7 +41,7 @@ function AdminCategoryEditPage() {
         register,
         handleSubmit,
         setError,
-        setValue, // react-hook-form이 관리하는 state의 값을 변경할 수 있는 메소드
+        setValue,    // react-hook-form이 관리하는 state의 값을 변경할 수 있는 메소드
         formState: { errors, isSubmitting },
     } = useForm<AdminEditCategoryInputType>({
         resolver: zodResolver(adminEditCategorySchema),
@@ -61,7 +61,7 @@ function AdminCategoryEditPage() {
             }
         };
 
-        loadCategory().then(() => {});
+        loadCategory().then(() => {})
     }, []);
 
     const onSubmit = async (input: AdminEditCategoryInputType) => {

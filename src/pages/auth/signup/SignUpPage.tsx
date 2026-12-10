@@ -2,8 +2,8 @@ import InputGroup from "../../../components/common/input/InputGroup.tsx";
 import { useForm } from "react-hook-form";
 import { type CreateUserInputType, createUserSchema } from "../../../schemas/auth/signUpSchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
-import SelectGroup, { type OptionType } from "../../../components/common/select/SelectGroup.tsx";
-import { GenderType } from "../../../types/user.type.ts";
+import SelectGroup from "../../../components/common/select/SelectGroup.tsx";
+import { genderOptions } from "../../../types/user.type.ts";
 import Button from "../../../components/common/button/Button.tsx";
 import { useNavigate } from "react-router";
 import axiosInstance from "../../../api/axiosInstance.ts";
@@ -33,11 +33,6 @@ function SignUpPage() {
         resolver: zodResolver(createUserSchema), // react-hook-form과 zod 연결
         mode: "onBlur", // 언제 검증할 것인가를 정하는 옵션
     });
-
-    const options: OptionType[] = [
-        { text: "남자", value: GenderType.MALE },
-        { text: "여자", value: GenderType.FEMALE },
-    ];
 
     const onSubmit = async (input: CreateUserInputType) => {
         try {
@@ -129,7 +124,7 @@ function SignUpPage() {
                     id={"gender"}
                     errorMessage={errors.gender?.message}
                     registerObj={register("gender")}
-                    options={options}
+                    options={genderOptions}
                 />
 
                 {errors.root && <AuthRootErrorMessage>{errors.root.message}</AuthRootErrorMessage>}

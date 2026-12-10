@@ -3,7 +3,6 @@ import type { InputHTMLAttributes } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { ErrorMessage, Group, Label } from "../group/Group.tsx";
 
-
 interface Props extends InputHTMLAttributes<HTMLInputElement> {
     label?: string;
     errorMessage?: string;

@@ -33,6 +33,7 @@ function AdminUserUpdatePage() {
         handleSubmit,
         setError,
         setValues,
+        setValue,
         formState: { errors, isSubmitting },
     } = useForm<AdminUpdateUserInputType>({
         resolver: zodResolver(adminUpdateUserSchema),
@@ -90,9 +91,9 @@ function AdminUserUpdatePage() {
             });
         } catch (error) {
             console.log(error);
-            setError("root", { message: "사용자 정보 수정이 실패 되었습니다." });
+            setError("root", { message: "사용자 정보 수정이 실패 되었습니다."});
         }
-    };
+    }
 
     return (
         <AdminContainer>

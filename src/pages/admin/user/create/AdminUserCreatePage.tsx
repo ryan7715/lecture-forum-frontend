@@ -28,8 +28,8 @@ function AdminUserCreatePage() {
     // react-hook-form => zod
     // 회원가입 스키마를 그대로 쓸 순 없음 회원가입 스키마 + role
     const {
-        register, // input에 react-hook-form이 관리하고 있는 state를 연결하는 도구 등록 기능
-        handleSubmit, // 제출 직전, 최종 검증하고 통과되면 그 뒤에 우리가 써 놓은 함수로 입력값 전달
+        register,       // input에 react-hook-form이 관리하고 있는 state를 연결하는 도구 등록 기능
+        handleSubmit,   // 제출 직전, 최종 검증하고 통과되면 그 뒤에 우리가 써 놓은 함수로 입력값 전달
         setError,
         formState: { errors, isSubmitting },
     } = useForm<AdminCreateUserInputType>({
@@ -40,7 +40,7 @@ function AdminUserCreatePage() {
     const onSubmit = async (input: AdminCreateUserInputType) => {
         // 들어온 입력값 input을 가지고, 백엔드에게 요청
         try {
-            await adminUserApi.createUser(input); // 함수를 실행했을 때 return값이 있어도 필요 없으면 안 받아도 됨
+            await adminUserApi.createUser(input);   // 함수를 실행했을 때 return값이 있어도 필요 없으면 안 받아도 됨
             alert("사용자 생성이 완료되었습니다.");
             navigate("/admin/user");
         } catch (error) {
@@ -56,7 +56,7 @@ function AdminUserCreatePage() {
             }
             setError("root", { message: errorMessage });
         }
-    };
+    }
 
     return (
         <AdminContainer>

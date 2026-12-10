@@ -89,8 +89,8 @@ const PageNumButton = styled.button<{ $isActive: boolean }>`
 
     &:hover {
         ${props =>
-    !props.$isActive &&
-    `
+            !props.$isActive &&
+            `
             background-color: ${props.theme.color.background.default};
             color: ${props.theme.color.primary};
         `}
