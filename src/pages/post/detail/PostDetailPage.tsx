@@ -39,6 +39,18 @@ function PostDetailPage() {
         loadPost().then(() => {});
     }, [id]);
 
+    const onDelete = async () => {
+        if (!confirm("이 게시글을 정말로 지우시겠습니까?")) return;
+
+        try {
+            await postApi.deletePost(Number(id));
+            navigate(`/category/${post?.categoryId}`);
+        } catch (error) {
+            console.log(error);
+            alert("게시글 삭제가 실패되었습니다.");
+        }
+    };
+
     if (!post) return null;
 
     return (
@@ -68,7 +80,10 @@ function PostDetailPage() {
                 </DetailHeader>
                 <DetailContent>{post.content}</DetailContent>
                 <AdminButtonGroup $align={"right"}>
-                    <Button color={"secondary"} variant={"contained"} onClick={() => navigate(-1)}>
+                    <Button
+                        color={"secondary"}
+                        variant={"contained"}
+                        onClick={() => navigate(`/category/${post.categoryId}`)}>
                         목록으로
                     </Button>
                     {user?.id === post.userId && (
@@ -79,7 +94,7 @@ function PostDetailPage() {
                                 onClick={() => navigate(`/post/update/${post.id}`)}>
                                 수정
                             </Button>
-                            <Button color={"error"} variant={"contained"}>
+                            <Button color={"error"} variant={"contained"} onClick={onDelete}>
                                 삭제
                             </Button>
                         </>
