@@ -13,23 +13,30 @@ import { GiCrossedSwords } from "react-icons/gi";
 import { LuDroplets, LuFlame, LuRotateCcw } from "react-icons/lu";
 import type { Post, Vote } from "../../types/post.type.ts";
 import postApi from "../../api/user/postApi.ts";
+import { useState } from "react";
 
 type Props = {
     post: Post;
     vote: Vote | null;
+    loadPost: () => Promise<void>;
 };
 
-function PostVote({ post, vote }: Props) {
+function PostVote({ post, vote, loadPost }: Props) {
+    const [isVoting, setIsVoting] = useState(false);
+
     if (!vote) return null;
 
     const onVote = async (option: 1 | 2) => {
+        setIsVoting(true);
+
         try {
             await postApi.votePost(post.id, option);
-            // 투표가 끝났으니 재투표가 안되도록 투표 박스는 없앨거고,
-            // 화면에 그래프로 갱신해줘야 함
+            await loadPost();
         } catch (error) {
             alert("투표가 정상적으로 반영되지 못 했습니다. 다시 시도해주세요.");
             console.log(error);
+        } finally {
+            setIsVoting(false);
         }
     };
 
@@ -40,13 +47,17 @@ function PostVote({ post, vote }: Props) {
 
     const onCancelVote = async () => {
         if (!confirm("투표를 취소하고 다시 선택하시겠습니까?")) return;
+        setIsVoting(true);
 
         try {
             await postApi.cancelVote(post.id);
             // 투표 취소가 완료됐으니, 그래프를 없애고 투표 박스를 다시 보여줘야 함
+            await loadPost();
         } catch (error) {
             console.log(error);
             alert("투표 취소 처리 중 오류가 발생했습니다.");
+        } finally {
+            setIsVoting(false);
         }
     };
 
@@ -86,12 +97,12 @@ function PostVote({ post, vote }: Props) {
                 </ResultSection>
             ) : (
                 <VoteSection>
-                    <VoteCard $color={"#EF4444"} onClick={() => onVote(1)}>
+                    <VoteCard $color={"#EF4444"} onClick={() => onVote(1)} disabled={isVoting}>
                         <LuFlame size={32} />
                         <h3>{post.option1Text}</h3>
                         <p>클릭하여 1번에 투표</p>
                     </VoteCard>
-                    <VoteCard $color={"#3B82F6"} onClick={() => onVote(2)}>
+                    <VoteCard $color={"#3B82F6"} onClick={() => onVote(2)} disabled={isVoting}>
                         <LuDroplets size={32} />
                         <h3>{post.option2Text}</h3>
                         <p>클릭하여 2번에 투표</p>
