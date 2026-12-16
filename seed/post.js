@@ -60,6 +60,7 @@ const mockPostList = [
 
 const CATEGORY_LIST_URL = BASE_URL + "/category";
 
+// Category[]
 async function fetchCategories() {
     try {
         // axios는 백엔드에서 실패코드 (400번대, 500번대) 를 주면 바로 catch로 가지만
@@ -80,7 +81,7 @@ async function generatePost(count, categoryId) {
             // 글을 등록할 때, 준비된 mockPostList에서 랜덤으로 골라서 글이 써지도록 할 것임
             // Math.random()  => 0이상 1 미만의 랜덤한 실수 반환
 
-            // mockPostList.length가 6이라면, 인덱스번호는 0부터 5까지만 가능한 상황
+            // mockPostList 중 하나의 요소를 랜덤으로 뽑는 수식
             const topic = mockPostList[Math.floor(Math.random() * mockPostList.length)];
 
             // 더미 데이터를 만들고

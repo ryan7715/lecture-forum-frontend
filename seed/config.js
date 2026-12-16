@@ -14,10 +14,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // 환경설정 파일의 위치는, __dirname에서 상위로 한 층 올라간 곳에 존재
-
+// path.join() : 이 안에 제공한 매개변수로 제공된 경로를 합치는 명령
 dotenv.config({ path: path.join(__dirname, "../.env") });
 
 export const BASE_URL = process.env.VITE_API_BASE_URL;
 export const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
 
-// Javascript 파일과 Typescript은 서로 호환되지 않음
+// Javascript 파일과 Typescript은 서로 호환되지 않음 => import, export
