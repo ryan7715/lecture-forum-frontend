@@ -239,16 +239,16 @@ export const ResultBar = styled.div<{ $width: string; $color: string }>`
     font-size: 15px;
     transition: width 1s;
     overflow: hidden;
-    white-space: nowrap;   // 칸이 좁아져도 글자 줄바꿈이 일어나지 않도록 함
+    white-space: nowrap; // 칸이 좁아져도 글자 줄바꿈이 일어나지 않도록 함
     width: ${props => props.$width};
     background-color: ${props => props.$color};
-    
+
     .label {
         display: flex;
         align-items: center;
         gap: 8px;
     }
-    
+
     .percent {
         font-size: 18px;
     }
@@ -275,7 +275,7 @@ export const RevoteButton = styled.button`
     border-radius: 20px;
     cursor: pointer;
     transition: all 0.3s;
-    
+
     &:hover {
         background-color: ${props => props.theme.color.background.default};
         border-color: ${props => props.theme.color.secondary};
