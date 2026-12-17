@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import type { Reply } from "../../types/reply.type.ts";
 import replyApi from "../../api/user/replyApi.ts";
-import { ReplyContainer, ReplyTitle } from "../../styles/ReplyStyles.tsx";
+import { EmptyMessage, ReplyContainer, ReplyList, ReplyTitle } from "../../styles/ReplyStyles.tsx";
 import { LuMessageSquare } from "react-icons/lu";
 import ReplyForm from "./reply/ReplyForm.tsx";
+import ReplyItem from "./reply/ReplyItem.tsx";
 
 type Props = {
     postId: number;
@@ -23,18 +24,18 @@ function PostReply({ postId }: Props) {
     const [list, setList] = useState<Reply[]>([]);
     const [total, setTotal] = useState(0);
 
-    useEffect(() => {
-        const loadReplyList = async () => {
-            try {
-                const result = await replyApi.fetchReplyList(postId, page, SIZE);
-                setList(result.list);
-                setTotal(result.total);
-                setPage(result.page);
-            } catch (error) {
-                console.log(error);
-            }
-        };
+    const loadReplyList = async () => {
+        try {
+            const result = await replyApi.fetchReplyList(postId, page, SIZE);
+            setList(result.list);
+            setTotal(result.total);
+            setPage(result.page);
+        } catch (error) {
+            console.log(error);
+        }
+    };
 
+    useEffect(() => {
         loadReplyList().then(() => {});
     }, []);
 
@@ -45,7 +46,14 @@ function PostReply({ postId }: Props) {
                 댓글 <span className={"count"}>{total}</span>
             </ReplyTitle>
 
-            <ReplyForm postId={postId} />
+            <ReplyForm postId={postId} loadReplyList={loadReplyList} />
+
+            <ReplyList>
+                {list.length === 0 && <EmptyMessage>등록된 댓글이 없습니다.</EmptyMessage>}
+                {list.map(item => (
+                    <ReplyItem item={item}/>
+                ))}
+            </ReplyList>
         </ReplyContainer>
     );
 }
