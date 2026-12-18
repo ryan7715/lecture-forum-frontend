@@ -1,11 +1,29 @@
 import type { Reply } from "../../../types/reply.type.ts";
 import { ReplyContent, ReplyHeader, StyledReplyItem } from "../../../styles/ReplyStyles.tsx";
+import { useAuthStore } from "../../../stores/authStore.ts";
+import Button from "../../common/button/Button.tsx";
+import replyApi from "../../../api/user/replyApi.ts";
 
 type Props = {
     item: Reply;
+    loadReplyList: () => Promise<void>;
 };
 
-function ReplyItem({ item }: Props) {
+function ReplyItem({ item, loadReplyList }: Props) {
+    const { user } = useAuthStore();
+
+    const handleDelete = async () => {
+        try {
+            await replyApi.deleteReply(item.id);
+            // 백엔드에게 요청한 삭제가 "성공"
+            await loadReplyList();
+        } catch (error) {
+            // 백엔드에게 요청한 삭제가 "실패"
+            alert("댓글 삭제가 실패되었습니다");
+            console.log(error);
+        }
+    };
+
     return (
         <StyledReplyItem>
             <ReplyHeader>
@@ -21,6 +39,16 @@ function ReplyItem({ item }: Props) {
                         })}
                     </span>
                 </div>
+                {item.user.id === user?.id && (
+                    <div style={{ display: "flex", gap: "6px" }}>
+                        <Button color={"warning"} variant={"text"}>
+                            수정
+                        </Button>
+                        <Button color={"error"} variant={"text"} onClick={handleDelete}>
+                            삭제
+                        </Button>
+                    </div>
+                )}
             </ReplyHeader>
             <ReplyContent>{item.content}</ReplyContent>
         </StyledReplyItem>
