@@ -39,7 +39,8 @@ function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5,
                 onClick={() => {
                     onPageChange(currentPage - 1);
                 }}
-                $small={small}>
+                $small={small}
+            >
                 <FiChevronLeft size={18} />
             </ArrowButton>
             {pageNumber.map(item => (
@@ -49,7 +50,8 @@ function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5,
                     onClick={() => {
                         onPageChange(item);
                     }}
-                    $small={small}>
+                    $small={small}
+                >
                     {item}
                 </PageNumButton>
             ))}
@@ -58,7 +60,8 @@ function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5,
                 onClick={() => {
                     onPageChange(currentPage + 1);
                 }}
-                $small={small}>
+                $small={small}
+            >
                 <FiChevronRight size={18} />
             </ArrowButton>
         </PaginationContainer>
@@ -84,7 +87,7 @@ const PageNumButton = styled.button<{ $isActive: boolean; $small?: boolean }>`
     padding: 0 3px;
     font-size: 11px;
     font-weight: 600;
-    border-radius: 6px;
+    border-radius: ${props => (props.$small ? "50%" : "6px")};
     cursor: pointer;
     transition: all 0.2s;
     border: ${props => (props.$isActive ? props.theme.color.primary : props.theme.color.divider)};
@@ -93,8 +96,8 @@ const PageNumButton = styled.button<{ $isActive: boolean; $small?: boolean }>`
 
     &:hover {
         ${props =>
-            !props.$isActive &&
-            `
+    !props.$isActive &&
+    `
             background-color: ${props.theme.color.background.default};
             color: ${props.theme.color.primary};
         `}
@@ -110,7 +113,7 @@ const ArrowButton = styled.button<{ $small?: boolean }>`
     padding: 0 3px;
     font-size: 11px;
     font-weight: 600;
-    border-radius: 6px;
+    border-radius: ${props => (props.$small ? "50%" : "6px")};
     cursor: pointer;
     transition: all 0.2s;
     border: 1px solid ${props => props.theme.color.divider};
