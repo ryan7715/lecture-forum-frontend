@@ -33,7 +33,6 @@ function AdminUserUpdatePage() {
         handleSubmit,
         setError,
         setValues,
-        setValue,
         formState: { errors, isSubmitting },
     } = useForm<AdminUpdateUserInputType>({
         resolver: zodResolver(adminUpdateUserSchema),

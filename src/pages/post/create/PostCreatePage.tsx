@@ -21,7 +21,7 @@ import TextareaGroup from "../../../components/common/textarea/TextareaGroup.tsx
 import { GiCrossedSwords } from "react-icons/gi";
 import { AdminButtonGroup } from "../../../styles/AdminStyles.tsx";
 import Button from "../../../components/common/button/Button.tsx";
-import postApi from "../../../api/user/postApI.ts";
+import postApi from "../../../api/user/postApi.ts";
 
 function PostCreatePage() {
     // 이 게시판을 통해 사용자가 글을 남기면 자동으로 '정치(id:1)'라는 카테고리에 등록된 게시글이 되어야 함
