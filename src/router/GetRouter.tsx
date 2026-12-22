@@ -19,6 +19,10 @@ import PostUpdatePage from "../pages/post/update/PostUpdatePage.tsx";
 import MypageLayout from "../layouts/MypageLayout.tsx";
 import MypageUpdateUserPage from "../pages/mypage/update/MypageUpdateUserPage.tsx";
 import MypageUpdatePasswordPage from "../pages/mypage/password/MypageUpdatePasswordPage.tsx";
+import InquiryListPage from "../pages/mypage/inquiry/InquiryListPage.tsx";
+import InquiryCreatePage from "../pages/mypage/inquiry/create/InquiryCreatePage.tsx";
+import InquiryDetailPage from "../pages/mypage/inquiry/detail/InquiryDetailPage.tsx";
+import InquiryUpdatePage from "../pages/mypage/inquiry/update/InquiryUpdatePage.tsx";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -73,7 +77,7 @@ const userLoader = () => {
 const router = createBrowserRouter([
     {
         path: "/",
-        element: <MainLayout />,
+        element: <MainLayout />, // function
         children: [
             { index: true, element: <HomePage /> },
             {
@@ -101,6 +105,20 @@ const router = createBrowserRouter([
                 children: [
                     { path: "update-user", element: <MypageUpdateUserPage /> },
                     { path: "update-password", element: <MypageUpdatePasswordPage /> },
+                    {
+                        path: "inquiry",
+                        children: [
+                            { index: true, element: <InquiryListPage /> },
+                            { path: "create", element: <InquiryCreatePage /> },
+                            {
+                                path: ":id",
+                                children: [
+                                    { index: true, element: <InquiryDetailPage /> },
+                                    { path: "update", element: <InquiryUpdatePage /> },
+                                ],
+                            },
+                        ],
+                    },
                 ],
             },
         ],
