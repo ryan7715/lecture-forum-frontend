@@ -1,7 +1,6 @@
 import { useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import type { Inquiry } from "../../../../types/inquiry.type.ts";
-import inquiryApi from "../../../../api/user/inquiryApi.ts";
 import adminInquiryApi from "../../../../api/admin/adminInquiryApi.ts";
 import {
     DetailContent,
@@ -11,7 +10,6 @@ import {
     PostInfo,
     PostTitle,
 } from "../../../../styles/PostStyles.tsx";
-import { AnswerBox, AnswerHeader } from "../../../../styles/InquiryStyles.tsx";
 import { AdminButtonGroup } from "../../../../styles/AdminStyles.tsx";
 import Button from "../../../../components/common/button/Button.tsx";
 import AdminInquiryAnswerForm from "../../../../components/inquiry/AdminInquiryAnswerForm.tsx";
