@@ -75,6 +75,7 @@ function AdminInquiryDetailPage() {
                     <AdminInquiryAnswerForm inquiry={inquiry} loadInquiry={loadInquiry} />
                 )}
 
+
                 <AdminButtonGroup $align={"right"}>
                     <Button
                         color={"secondary"}
