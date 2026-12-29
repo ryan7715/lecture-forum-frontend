@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
 import {
     BoardTable,
@@ -12,8 +12,11 @@ import {
 import Pagination from "../../components/common/pagination/Pagination.tsx";
 import type { Notice } from "../../types/notice.type.ts";
 import noticeApi from "../../api/user/noticeApi.ts";
+import Button from "../../components/common/button/Button.tsx";
 
 function NoticeListPage() {
+    const location = useLocation(); // 위치(URL)를 꺼내올 수 있도록 하는 함수 (state)
+    const isAdmin = location.pathname === "/admin/notice";
     const [searchParams, setSearchParams] = useSearchParams();
     const page = Number(searchParams.get("page")) || 1;
     const SIZE = 20;
@@ -48,6 +51,16 @@ function NoticeListPage() {
                 <PostTitle>
                     게시판 <small>총 {total}개의 글</small>
                 </PostTitle>
+                {/* 조건을 걸어서 /admin/notice 주소로 들어왔을 땐 글쓰기 버튼을 출력한다 */}
+                {isAdmin && (
+                    <Button
+                        color={"primary"}
+                        variant={"contained"}
+                        as={Link}
+                        to={"/admin/notice/create"}>
+                        글쓰기
+                    </Button>
+                )}
             </PostPageHeader>
 
             <BoardWrapper>
@@ -70,7 +83,14 @@ function NoticeListPage() {
                             <tr key={item.id}>
                                 <BoardTd>{item.id}</BoardTd>
                                 <BoardTd className={"title-cell"}>
-                                    <Link to={`/post/${item.id}`}>{item.title}</Link>
+                                    <Link
+                                        to={
+                                            isAdmin
+                                                ? `/admin/notice/${item.id}`
+                                                : `/notice/${item.id}`
+                                        }>
+                                        {item.title}
+                                    </Link>
                                 </BoardTd>
                                 <BoardTd>
                                     {/*

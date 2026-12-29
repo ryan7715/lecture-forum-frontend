@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { useCallback, useEffect, useState } from "react";
 import {
     DetailContent,
@@ -12,9 +12,13 @@ import { AdminButtonGroup } from "../../../styles/AdminStyles.tsx";
 import Button from "../../../components/common/button/Button.tsx";
 import type { Notice } from "../../../types/notice.type.ts";
 import noticeApi from "../../../api/user/noticeApi.ts";
+import { useAuthStore } from "../../../stores/authStore.ts";
+import adminNoticeApi from "../../../api/admin/adminNoticeApi.ts";
 
 function NoticeDetailPage() {
     // 글 상세 화면
+    const { user } = useAuthStore();
+    const isAdmin = user && user.role === "ADMIN";
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
 
@@ -36,6 +40,18 @@ function NoticeDetailPage() {
     useEffect(() => {
         loadNotice().then(() => {});
     }, [id]);
+
+    const onDelete = async () => {
+        try {
+            if (!confirm("삭제 하시겠습니까?")) return;
+
+            await adminNoticeApi.deleteNotice(Number(id));
+            navigate(isAdmin ? "/admin/notice" : "/notice");
+        } catch (error) {
+            console.log(error);
+            alert("공지사항 삭제 시 서버 오류가 발생되었습니다.");
+        }
+    };
 
     if (!notice) return null;
 
@@ -64,6 +80,20 @@ function NoticeDetailPage() {
                 <DetailContent>{notice.content}</DetailContent>
 
                 <AdminButtonGroup $align={"right"}>
+                    {isAdmin && (
+                        <>
+                            <Button
+                                color={"warning"}
+                                variant={"contained"}
+                                as={Link}
+                                to={`/admin/notice/${id}/update`}>
+                                수정
+                            </Button>
+                            <Button color={"error"} variant={"contained"} onClick={onDelete}>
+                                삭제
+                            </Button>
+                        </>
+                    )}
                     <Button
                         color={"secondary"}
                         variant={"contained"}
