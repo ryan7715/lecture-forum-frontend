@@ -10,9 +10,9 @@ const createPost = async (input: CreatePostInputType): Promise<Post> => {
 };
 
 const fetchPostList = async (
-    categoryId: number | undefined,
     page: number,
     size: number,
+    categoryId?: number,
 ): Promise<PaginationResponseType<Post>> => {
     const response = await axiosInstance.get("/post", { params: { categoryId, page, size } });
     return response.data.data;
@@ -45,7 +45,7 @@ const votePost = async (id: number, option: 1 | 2) => {
 
 const cancelVote = async (id: number) => {
     await axiosInstance.delete(`/post/${id}/vote`);
-};
+}
 
 export default {
     createPost,
