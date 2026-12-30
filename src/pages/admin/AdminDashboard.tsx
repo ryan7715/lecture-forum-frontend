@@ -9,7 +9,7 @@ import { Link } from "react-router";
 import Badge from "../../components/common/badge/Badge.tsx";
 import adminDashboardApi from "../../api/admin/adminDashboardApi.ts";
 
-const RECENT_SIZE = 5;
+// const RECENT_SIZE = 5;
 
 function AdminDashboard() {
     // 최근 가입 사용자 목록   => adminUserApi.getUserList(page, size)
